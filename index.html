@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rock Paper Scissors</title>
+  <!-- <link rel="stylesheet" href="style.css" /> -->
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f0f0f0;
+  padding-top: 50px;
+}
+
+h1 {
+  color: #333;
+}
+
+.choices {
+  margin: 30px 0;
+}
+
+.choices button {
+  font-size: 20px;
+  padding: 10px 20px;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 30px;
+  font-size: 24px;
+  color: #222;
+}
+
+#score {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Rock Paper Scissors</h1>
+
+  <div class="choices">
+    <button onclick="playGame('rock')">🪨 Rock</button>
+    <button onclick="playGame('paper')">📄 Paper</button>
+    <button onclick="playGame('scissors')">✂️ Scissors</button>
+  </div>
+
+  <div id="result"></div>
+  <div id="score">Player: 0 | Computer: 0</div>
+
+  <!-- <script src="script.js"></script> -->
+
+  <script>
+    let playerScore = 0;
+let computerScore = 0;
+
+function playGame(playerChoice) {
+  const choices = ['rock', 'paper', 'scissors'];
+  const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+  let result = '';
+
+  if (playerChoice === computerChoice) {
+    result = "It's a tie!";
+  } else if (
+    (playerChoice === 'rock' && computerChoice === 'scissors') ||
+    (playerChoice === 'paper' && computerChoice === 'rock') ||
+    (playerChoice === 'scissors' && computerChoice === 'paper')
+  ) {
+    result = `You win! ${playerChoice} beats ${computerChoice}`;
+    playerScore++;
+  } else {
+    result = `You lose! ${computerChoice} beats ${playerChoice}`;
+    computerScore++;
+  }
+
+  document.getElementById('result').textContent = result;
+  document.getElementById('score').textContent = `Player: ${playerScore} | Computer: ${computerScore}`;
+}
+
+  </script>
+</body>
+</html>
